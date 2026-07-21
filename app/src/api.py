@@ -15,9 +15,9 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, UploadFile
 
 from .extract import extract_evidence
 from .llm_client import LLMClient, LLMError
@@ -63,23 +63,16 @@ def health() -> Dict[str, str]:
 @app.post("/extract")
 async def extract(
     record: UploadFile = File(..., description="Medical record JSON file (.json)."),
-    requirement_file: Optional[UploadFile] = File(
-        None, description="Policy requirement text file (.txt)."
-    ),
-    requirement: Optional[str] = Form(
-        None, description="Inline requirement text (optional; used if no .txt file is uploaded)."
-    ),
+    requirement_file: UploadFile = File(..., description="Policy requirement text file (.txt)."),
 ) -> Dict[str, Any]:
     """Analyse an uploaded medical record against a policy requirement.
 
-    Attach the record as a `.json` file. Provide the policy either as a `.txt` file
-    (`requirement_file`) or as the `requirement` text field.
+    Attach the record as a `.json` file and the policy as a `.txt` file.
     """
     log.info(
-        "REQUEST POST /extract | record=%r requirement_file=%r inline_requirement=%s",
+        "REQUEST POST /extract | record=%r requirement_file=%r",
         record.filename,
-        requirement_file.filename if requirement_file else None,
-        bool(requirement),
+        requirement_file.filename,
     )
 
     # --- read + parse the record JSON file ---
@@ -91,19 +84,12 @@ async def extract(
     except json.JSONDecodeError as exc:
         raise HTTPException(status_code=400, detail=f"record file is not valid JSON: {exc}")
 
-    # --- read the requirement (uploaded .txt wins over the inline field) ---
-    text = requirement
-    if requirement_file is not None:
-        rf = await requirement_file.read()
-        try:
-            text = rf.decode("utf-8")
-        except UnicodeDecodeError:
-            raise HTTPException(status_code=400, detail="requirement file is not UTF-8 text")
-    if not text or not text.strip():
-        raise HTTPException(
-            status_code=400,
-            detail="provide a policy: upload requirement_file (.txt) or fill the requirement field",
-        )
+    # --- read the requirement .txt file ---
+    rf = await requirement_file.read()
+    try:
+        text = rf.decode("utf-8")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="requirement file is not UTF-8 text")
 
     return _analyze(record_obj, text)
 
