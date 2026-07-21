@@ -45,6 +45,9 @@ Results on the provided samples:
 | 03 | `evidence_found` (diabetes/testing found semantically as `T2DM` / "checks sugars 4 times daily" in note text) |
 | 04 | `partial` (diabetes dx present; glucose testing frequency missing) |
 
+Testing evidence - https://docs.google.com/document/d/1WZkykBiqdKKYha_K-NyIpc9mH-0PjRfM3XxzzWE7_5o/edit?usp=drive_link
+Vedio link - https://drive.google.com/file/d/1-6VcpA5-ymYp9xCmbwpT_nsn4N1dTfr3/view?usp=drive_link
+
 ## Run (HTTP API — optional)
 
 ```bash
