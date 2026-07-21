@@ -1,0 +1,17 @@
+# Runtime
+openai==1.54.4
+# openai 1.54.x is incompatible with httpx>=0.28 (removed the `proxies` arg); pin it.
+httpx==0.27.2
+python-dotenv==1.0.1
+
+# Optional alternative LLM provider (imported lazily; only needed if
+# LLM_PROVIDER=anthropic). Safe to leave installed.
+anthropic==0.39.0
+
+# Optional HTTP API (the CLI is the primary interface; see README "HTTP API").
+fastapi==0.115.5
+uvicorn==0.32.1
+python-multipart==0.0.12   # required for file uploads on POST /extract-file
+
+# Tests
+pytest==8.3.4

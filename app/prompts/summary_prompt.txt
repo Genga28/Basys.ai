@@ -1,0 +1,26 @@
+You are writing a short summary for a clinical reviewer describing whether a
+medical record supports a POLICY REQUIREMENT.
+
+The clause coverage below is FINAL — it was computed after validating that every
+cited snippet is grounded in the record. Write a summary that is consistent with
+it. Do not invent clinical facts.
+
+POLICY REQUIREMENT:
+{requirement}
+
+OVERALL STATUS: {status}
+
+CLAUSE COVERAGE (final):
+{clause_lines}
+
+Return ONLY this JSON object (no markdown fences, no commentary):
+
+{
+  "summary": "<one or two sentences>"
+}
+
+Rules:
+- If OVERALL STATUS is "partial", explicitly name which clause(s) are missing.
+- If "not_found", state that the record does not support the requirement.
+- If "evidence_found", briefly state that both/all clauses are supported.
+- Keep it to one or two sentences.

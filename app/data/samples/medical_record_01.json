@@ -1,0 +1,65 @@
+{
+  "patientId": "PT-10042",
+  "demographics": {
+    "name": "Jane Doe",
+    "dateOfBirth": "1968-04-12"
+  },
+  "diagnoses": [
+    {
+      "code": "E11.9",
+      "description": "Type 2 diabetes mellitus without complications",
+      "onsetDate": "2019-03-01"
+    },
+    {
+      "code": "I10",
+      "description": "Essential hypertension",
+      "onsetDate": "2015-08-20"
+    }
+  ],
+  "clinicalNotes": [
+    {
+      "date": "2025-11-02",
+      "author": "Dr. Emily Carter",
+      "text": "Patient checks blood glucose 4 times daily. Reports good adherence to monitoring plan.",
+      "sections": [
+        {
+          "title": "Assessment",
+          "text": "Diabetes management stable on current regimen."
+        }
+      ]
+    },
+    {
+      "date": "2025-09-14",
+      "author": "NP Sarah Lin",
+      "text": "Discussed lifestyle modifications and continued home glucose monitoring."
+    }
+  ],
+  "labs": [
+    {
+      "name": "HbA1c",
+      "value": "7.2",
+      "unit": "%",
+      "collectedAt": "2025-10-28"
+    },
+    {
+      "name": "Fasting glucose",
+      "value": "142",
+      "unit": "mg/dL",
+      "collectedAt": "2025-10-28"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Metformin",
+      "dose": "1000 mg",
+      "frequency": "twice daily"
+    }
+  ],
+  "devices": [
+    {
+      "type": "glucose_meter",
+      "model": "Contour Next",
+      "prescribedDate": "2024-01-15"
+    }
+  ]
+}

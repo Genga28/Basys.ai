@@ -1,0 +1,42 @@
+{
+  "patientId": "PT-30015",
+  "demographics": {
+    "name": "Maria Lopez",
+    "dateOfBirth": "1975-11-08"
+  },
+  "diagnoses": [
+    {
+      "code": "I10",
+      "description": "Essential hypertension",
+      "onsetDate": "2018-06-12"
+    }
+  ],
+  "clinicalNotes": [
+    {
+      "date": "2025-12-01",
+      "author": "Dr. Priya Nair",
+      "text": "Patient continues T2DM management on metformin. Home monitoring: checks sugars 4 times daily with good adherence.",
+      "sections": [
+        {
+          "title": "Assessment",
+          "text": "DM2 stable; no acute complications."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "name": "HbA1c",
+      "value": "7.4",
+      "unit": "%",
+      "collectedAt": "2025-11-20"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Metformin",
+      "dose": "500 mg",
+      "frequency": "twice daily"
+    }
+  ]
+}

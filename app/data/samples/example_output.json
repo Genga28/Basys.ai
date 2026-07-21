@@ -1,0 +1,34 @@
+{
+  "requirement": "Patients must have a diabetes diagnosis and documentation of glucose testing frequency.",
+  "status": "evidence_found",
+  "summary": "Record supports diabetes diagnosis and documents home glucose monitoring frequency.",
+  "evidence": [
+    {
+      "path": "diagnoses[0].description",
+      "section": "diagnoses",
+      "snippet": "Type 2 diabetes mellitus without complications",
+      "reason": "Confirms diabetes diagnosis required by the policy.",
+      "score": 0.95
+    },
+    {
+      "path": "clinicalNotes[0].text",
+      "section": "clinicalNotes",
+      "snippet": "Patient checks blood glucose 4 times daily",
+      "reason": "Documents glucose testing frequency in clinical notes.",
+      "score": 0.91
+    },
+    {
+      "path": "clinicalNotes[0].sections[0].text",
+      "section": "clinicalNotes",
+      "snippet": "Diabetes management stable on current regimen",
+      "reason": "Additional nested note context supporting ongoing diabetes care.",
+      "score": 0.72
+    }
+  ],
+  "meta": {
+    "mode": "hybrid",
+    "durationMs": 842,
+    "llmModel": "gpt-4o-mini",
+    "llmCalls": 2
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "patientId": "PT-20088",
+  "demographics": {
+    "name": "John Smith",
+    "dateOfBirth": "1982-07-30"
+  },
+  "diagnoses": [
+    {
+      "code": "J45.909",
+      "description": "Unspecified asthma, uncomplicated",
+      "onsetDate": "2020-02-10"
+    }
+  ],
+  "clinicalNotes": [
+    {
+      "date": "2025-10-05",
+      "author": "Dr. Alan Brooks",
+      "text": "Patient uses albuterol inhaler as needed. No endocrine concerns discussed.",
+      "sections": [
+        {
+          "title": "Plan",
+          "text": "Continue current asthma management. Follow up in 3 months."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "name": "Peak flow",
+      "value": "410",
+      "unit": "L/min",
+      "collectedAt": "2025-10-05"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Albuterol",
+      "dose": "90 mcg",
+      "frequency": "as needed"
+    }
+  ]
+}

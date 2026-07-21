@@ -1,0 +1,42 @@
+{
+  "patientId": "PT-40022",
+  "demographics": {
+    "name": "Robert Chen",
+    "dateOfBirth": "1963-02-19"
+  },
+  "diagnoses": [
+    {
+      "code": "E11.65",
+      "description": "Type 2 diabetes mellitus with hyperglycemia",
+      "onsetDate": "2017-09-03"
+    }
+  ],
+  "clinicalNotes": [
+    {
+      "date": "2025-11-18",
+      "author": "Dr. Helen Wu",
+      "text": "Discussed diet and exercise. Patient reports inconsistent follow-up with primary care. No home glucose monitoring regimen documented at this visit.",
+      "sections": [
+        {
+          "title": "Plan",
+          "text": "Refer to diabetes education. Recheck labs in 3 months."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "name": "HbA1c",
+      "value": "8.1",
+      "unit": "%",
+      "collectedAt": "2025-11-10"
+    }
+  ],
+  "medications": [
+    {
+      "name": "Glipizide",
+      "dose": "5 mg",
+      "frequency": "once daily"
+    }
+  ]
+}
